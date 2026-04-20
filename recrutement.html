@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recrutement | MC-LIFE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --orange: #F59E59;
+            --yellow: #FFD700;
+            --red: #C41E3A;
+            --dark-bg: #0f0f0f;
+            --green: #2ecc71;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            padding-bottom: 50px;
+        }
+
+        /* HEADER */
+        .header-nav { padding: 20px; }
+        .btn-back {
+            text-decoration: none;
+            color: var(--yellow);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+        .btn-back:hover { transform: translateX(-5px); color: white; }
+
+        .title-section { text-align: center; margin-bottom: 30px; }
+        .title-section h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 4rem;
+            color: var(--yellow);
+            text-shadow: 3px 3px var(--red);
+            margin: 0;
+        }
+
+        /* ALERTE DISCORD */
+        .alert-discord {
+            background: rgba(196, 30, 58, 0.2);
+            border: 2px solid var(--red);
+            color: #ff4d4d;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            font-weight: 900;
+            text-transform: uppercase;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(196, 30, 58, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(196, 30, 58, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(196, 30, 58, 0); }
+        }
+
+        /* FORMULAIRE */
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        
+        .recruit-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            color: var(--orange);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(245, 158, 89, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--yellow); margin-bottom: 8px; text-transform: uppercase; }
+        
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+        .input-field:focus { outline: none; border-color: var(--orange); background: rgba(255,255,255,0.1); }
+
+        textarea.input-field { min-height: 120px; resize: vertical; }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(45deg, var(--red), #8B0000);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            font-weight: 900;
+            font-size: 1.3rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+        .btn-submit:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+        /* OVERLAY SUCCÈS */
+        #success-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.98);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div id="success-overlay">
+        <i class="fa-solid fa-paper-plane" style="font-size: 5rem; color: var(--green); margin-bottom: 20px;"></i>
+        <h2 style="font-family: 'Bangers'; font-size: 3rem; color: var(--yellow);">CANDIDATURE ENVOYÉE !</h2>
+        <p style="font-size: 1.2rem;">L'équipe de direction va étudier votre dossier.<br>Restez attentif sur Discord !</p>
+        <button onclick="window.location.href='index.html'" style="background: white; color: black; border: none; padding: 15px 40px; border-radius: 50px; font-weight: 900; cursor: pointer; margin-top: 20px;">RETOUR À L'ACCUEIL</button>
+    </div>
+
+    <div class="header-nav">
+        <a href="index.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> RETOUR AU HUB</a>
+    </div>
+
+    <div class="title-section">
+        <h1>REJOINDRE L'ÉQUIPE</h1>
+    </div>
+
+    <div class="alert-discord">
+        <i class="fa-solid fa-triangle-exclamation"></i> Attention !! toute personne non renommée sur le discord du Mc-Life sera automatiquement refusée
+    </div>
+
+    <div class="container">
+        <div class="recruit-card">
+            <form id="recruitForm">
+                
+                <div class="section-title"><i class="fa-solid fa-id-card"></i> PARTIE RP (In-Game)</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Prénom / Nom</label>
+                        <input type="text" id="rp-name" class="input-field" placeholder="Ex: Jean Santos" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Âge RP</label>
+                        <input type="number" id="rp-age" class="input-field" placeholder="Ex: 25" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Racontez votre histoire</label>
+                    <textarea id="rp-story" class="input-field" placeholder="Décrivez votre parcours sur RG-Life..." required></textarea>
+                </div>
+
+                <br>
+
+                <div class="section-title"><i class="fa-solid fa-user-gear"></i> PARTIE HRP (IRL)</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Prénom & Nom sur Discord</label>
+                        <input type="text" id="hrp-discord" class="input-field" placeholder="Ex: Jean#1234" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Votre âge réel</label>
+                        <input type="number" id="hrp-age" class="input-field" placeholder="Votre âge" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Présentation personnelle</label>
+                    <textarea id="hrp-bio" class="input-field" placeholder="Parlez-nous un peu de vous..." required></textarea>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Qualités</label>
+                        <input type="text" id="hrp-qualities" class="input-field" placeholder="Ex: Sérieux, ponctuel" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Défauts</label>
+                        <input type="text" id="hrp-flaws" class="input-field" placeholder="Ex: Impatient" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Pourquoi vous et pas un autre ?</label>
+                    <textarea id="hrp-why" class="input-field" placeholder="Vos motivations réelles..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Disponibilités détaillées</label>
+                    <textarea id="hrp-dispo" class="input-field" placeholder="Ex: Lundi-Vendredi (18h-23h), Week-end libre" required></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-submit">Déposer ma candidature</button>
+
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('recruitForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerText = "Envoi en cours...";
+
+            // WEBHOOK URL (À REMPLACER)
+            const webhookURL = "https://discord.com/api/webhooks/1495483327094849628/4CPHPs807Y2Nm3SZgd_XcPV5r39ZouCz4aZV4QuK5Cwrv-LrS8aphn7tJ1r7pCAiWc4N";
+
+            const data = {
+                "embeds": [
+                    {
+                        "title": "📝 NOUVELLE CANDIDATURE RECRUTEMENT",
+                        "color": 12853562, // Rouge McSantos
+                        "fields": [
+                            { "name": "--- PARTIE RP ---", "value": "\u200b" },
+                            { "name": "👤 Identité RP", "value": document.getElementById('rp-name').value, "inline": true },
+                            { "name": "🎂 Âge RP", "value": document.getElementById('rp-age').value, "inline": true },
+                            { "name": "📖 Histoire RP", "value": document.getElementById('rp-story').value },
+                            
+                            { "name": "--- PARTIE HRP ---", "value": "\u200b" },
+                            { "name": "🎮 Discord Tag", "value": `**${document.getElementById('hrp-discord').value}**`, "inline": true },
+                            { "name": "🔞 Âge IRL", "value": document.getElementById('hrp-age').value, "inline": true },
+                            { "name": "💡 Présentation", "value": document.getElementById('hrp-bio').value },
+                            { "name": "✅ Qualités", "value": document.getElementById('hrp-qualities').value, "inline": true },
+                            { "name": "❌ Défauts", "value": document.getElementById('hrp-flaws').value, "inline": true },
+                            { "name": "❓ Pourquoi lui ?", "value": document.getElementById('hrp-why').value },
+                            { "name": "⏰ Disponibilités", "value": document.getElementById('hrp-dispo').value }
+                        ],
+                        "footer": { "text": "Système de recrutement McSantos" },
+                        "timestamp": new Date()
+                    }
+                ]
+            };
+
+            fetch(webhookURL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => {
+                if(res.ok) {
+                    document.getElementById('success-overlay').style.display = 'flex';
+                } else {
+                    alert("Erreur lors de l'envoi. Vérifiez le lien Webhook.");
+                    btn.disabled = false;
+                    btn.innerText = "Déposer ma candidature";
+                }
+            })
+            .catch(() => {
+                alert("Erreur réseau.");
+                btn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>

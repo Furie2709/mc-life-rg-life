@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Commander | MC-LIFE</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+   
+
+    <style>
+
+        :root {
+
+            --orange: #F59E59;
+
+            --yellow: #FFD700;
+
+            --red: #C41E3A;
+
+            --dark-bg: #0f0f0f;
+
+            --card-bg: rgba(255, 255, 255, 0.05);
+
+            --green: #2ecc71;
+
+        }
+
+
+
+        body {
+
+            margin: 0;
+
+            background: radial-gradient(circle at center, #2c1f15 0%, #0f0f0f 100%);
+
+            font-family: 'Montserrat', sans-serif;
+
+            color: white;
+
+            min-height: 100vh;
+
+        }
+
+
+
+        /* HEADER NAV */
+
+        .header-nav { padding: 20px; display: flex; align-items: center; }
+
+        .btn-back {
+
+            text-decoration: none;
+
+            color: var(--yellow);
+
+            font-weight: bold;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            transition: 0.3s;
+
+            font-size: 1.1rem;
+
+        }
+
+        .btn-back:hover { transform: translateX(-5px); color: white; }
+
+
+
+        .title-section { text-align: center; margin-bottom: 40px; }
+
+        .title-section h1 {
+
+            font-family: 'Bangers', cursive;
+
+            font-size: 4.5rem;
+
+            color: var(--yellow);
+
+            text-shadow: 4px 4px var(--red);
+
+            margin: 0;
+
+            letter-spacing: 3px;
+
+        }
+
+
+
+        /* LAYOUT GRID */
+
+        .container {
+
+            display: grid;
+
+            grid-template-columns: 2fr 1fr;
+
+            gap: 30px;
+
+            max-width: 1300px;
+
+            margin: 0 auto;
+
+            padding: 20px;
+
+        }
+
+
+
+        /* MENU CARDS */
+
+        .menu-category { margin-bottom: 50px; }
+
+        .menu-category h2 {
+
+            font-family: 'Bangers', cursive;
+
+            border-bottom: 3px solid var(--orange);
+
+            padding-bottom: 10px;
+
+            margin-bottom: 25px;
+
+            font-size: 2.2rem;
+
+            color: white;
+
+            letter-spacing: 2px;
+
+        }
+
+
+
+        .items-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+            gap: 20px;
+
+        }
+
+
+
+        .item-card {
+
+            background: var(--card-bg);
+
+            border: 1px solid rgba(255,255,255,0.1);
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            text-align: center;
+
+            transition: 0.3s;
+
+            position: relative;
+
+            backdrop-filter: blur(5px);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+        }
+
+
+
+        .item-card:hover {
+
+            border-color: var(--yellow);
+
+            background: rgba(255, 255, 255, 0.08);
+
+            transform: translateY(-5px);
+
+        }
+
+
+
+        .item-card i { font-size: 3rem; color: var(--orange); margin-bottom: 15px; }
+
+        .item-card h3 { font-family: 'Bangers', cursive; font-size: 1.8rem; color: var(--yellow); margin: 10px 0; letter-spacing: 1px; }
+
+
+
+        .details-list {
+
+            list-style: none;
+
+            padding: 0;
+
+            margin: 10px 0 20px 0;
+
+            text-align: left;
+
+            display: inline-block;
+
+        }
+
+        .details-list li {
+
+            font-size: 0.85rem;
+
+            color: rgba(255, 255, 255, 0.8);
+
+            margin-bottom: 4px;
+
+        }
+
+        .details-list i {
+
+            font-size: 0.7rem !important;
+
+            color: var(--yellow) !important;
+
+            margin-right: 8px;
+
+            margin-bottom: 0 !important;
+
+        }
+
+
+
+        .price-tag { display: block; font-weight: 900; font-size: 1.4rem; margin-bottom: 15px; color: white; }
+
+
+
+        .price-select {
+
+            width: 100%;
+
+            padding: 10px;
+
+            background: rgba(255,149,79,255);
+
+            border: 1px solid var(--orange);
+
+            color: black;
+
+            border-radius: 8px;
+
+            margin-bottom: 15px;
+
+            font-family: 'Montserrat', sans-serif;
+
+            cursor: pointer;
+
+        }
+
+
+
+        .btn-add {
+
+            background: var(--red);
+
+            color: black;
+
+            border: none;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            font-weight: 800;
+
+            width: 100%;
+
+            text-transform: uppercase;
+
+            transition: 0.3s;
+
+        }
+
+        .btn-add:hover { background: #ff4d4d; box-shadow: 0 0 15px rgba(196, 30, 58, 0.4); }
+
+
+
+        .badge-promo {
+
+            background: var(--red);
+
+            color: white;
+
+            font-size: 0.7rem;
+
+            font-weight: 900;
+
+            padding: 5px 10px;
+
+            border-radius: 50px;
+
+            position: absolute;
+
+            top: 15px;
+
+            right: 15px;
+
+            z-index: 2;
+
+        }
+
+
+
+        /* PANIER SECTION */
+
+        .cart-section {
+
+            background: rgba(0, 0, 0, 0.6);
+
+            border: 2px solid var(--orange);
+
+            border-radius: 25px;
+
+            padding: 30px;
+
+            height: fit-content;
+
+            position: sticky;
+
+            top: 20px;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+
+        }
+
+
+
+        .cart-section h2 { font-family: 'Bangers', cursive; text-align: center; color: var(--yellow); font-size: 2.2rem; margin-top: 0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; }
+
+
+
+        .cart-item {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+
+        }
+
+
+
+        .remove-btn { color: var(--red); cursor: pointer; margin-left: 10px; transition: 0.2s; }
+
+        .remove-btn:hover { color: white; transform: scale(1.2); }
+
+
+
+        .total-box {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            font-weight: 900;
+
+            font-size: 1.8rem;
+
+            margin: 25px 0;
+
+            padding-top: 15px;
+
+            border-top: 2px dashed rgba(255,255,255,0.2);
+
+        }
+
+
+
+        .input-label {
+
+            display: block;
+
+            font-size: 0.8rem;
+
+            font-weight: 700;
+
+            margin-bottom: 5px;
+
+            color: var(--orange);
+
+            text-transform: uppercase;
+
+        }
+
+
+
+        .input-order {
+
+            width: 100%;
+
+            padding: 14px;
+
+            background: rgba(255,255,255,0.05);
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            border-radius: 10px;
+
+            color: white;
+
+            margin-bottom: 15px;
+
+            font-family: 'Montserrat', sans-serif;
+
+            box-sizing: border-box;
+
+        }
+
+
+
+        option {
+
+            background-color: #F59E59;
+
+            color: black;
+
+        }
+
+
+
+        select.input-order {
+
+            cursor: pointer;
+
+            appearance: none;
+
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M10.293%203.293L6%207.586%201.707%203.293A1%201%200%2000.293%204.707l5%205a1%201%200%20001.414%200l5-5a1%201%200%2010-1.414-1.414z%22%2F%3E%3C%2Fsvg%3E");
+
+            background-repeat: no-repeat;
+
+            background-position: right 15px center;
+
+        }
+
+
+
+        .btn-order {
+
+            width: 100%;
+
+            background: var(--yellow);
+
+            color: black;
+
+            border: none;
+
+            padding: 18px;
+
+            border-radius: 12px;
+
+            font-weight: 900;
+
+            font-size: 1.2rem;
+
+            cursor: pointer;
+
+            text-transform: uppercase;
+
+            transition: 0.3s;
+
+            margin-top: 10px;
+
+        }
+
+        .btn-order:hover { background: white; transform: scale(1.02); }
+
+
+
+        /* --- OVERLAY DE SUCCÈS --- */
+
+        #success-overlay {
+
+            position: fixed;
+
+            top: 0; left: 0; width: 100%; height: 100%;
+
+            background: rgba(0, 0, 0, 0.95);
+
+            display: none; /* Caché par défaut */
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            z-index: 9999;
+
+            text-align: center;
+
+            backdrop-filter: blur(10px);
+
+        }
+
+        .success-content { animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        .success-icon { font-size: 6rem; color: var(--green); margin-bottom: 20px; filter: drop-shadow(0 0 20px rgba(46, 204, 113, 0.4)); }
+
+        .success-content h2 { font-family: 'Bangers', cursive; font-size: 3.5rem; color: var(--yellow); margin: 0; }
+
+        .success-content p { font-size: 1.2rem; margin: 20px 0 30px 0; opacity: 0.8; }
+
+        .btn-close-success { background: var(--red); color: white; border: none; padding: 15px 40px; border-radius: 50px; font-weight: 900; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+
+        .btn-close-success:hover { transform: scale(1.1); background: white; color: var(--red); }
+
+
+
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+
+
+        @media (max-width: 900px) {
+
+            .container { grid-template-columns: 1fr; }
+
+            .cart-section { position: relative; top: 0; }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <div id="success-overlay">
+
+        <div class="success-content">
+
+            <i class="fa-solid fa-circle-check success-icon"></i>
+
+            <h2>C'EST EN CUISINE !</h2>
+
+            <p>Ta commande a bien été reçue par l'équipe MC-LIFE.<br>Prépare tes billets, on arrive !</p>
+
+            <button class="btn-close-success" onclick="closeSuccess()">Retour au menu</button>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="header-nav">
+
+        <a href="index.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> RETOUR AU HUB</a>
+
+    </div>
+
+
+
+    <div class="title-section">
+
+        <h1>CARTE MC-LIFE</h1>
+
+        <p>Le goût authentique, livré chez vous.</p>
+
+    </div>
+
+
+
+    <div class="container">
+
+        <div class="menu-list">
+
+            <div class="menu-category">
+
+                <h2>🍔 NOS BURGERS</h2>
+
+                <div class="items-grid">
+
+                    <div class="item-card" data-name="Classique">
+
+                        <i class="fa-solid fa-burger"></i>
+
+                        <h3>CLASSIQUE</h3>
+
+                        <select class="price-select">
+
+                            <option value="40">Menu complet - 40€</option>
+
+                            <option value="25">Burger Seul - 25€</option>
+
+                        </select>
+
+                        <button class="btn-add">Ajouter</button>
+
+                    </div>
+
+
+
+                    <div class="item-card" data-name="Chicken">
+
+                        <i class="fa-solid fa-drumstick-bite"></i>
+
+                        <h3>CHICKEN</h3>
+
+                        <select class="price-select">
+
+                            <option value="40">Menu complet - 40€</option>
+
+                            <option value="25">Burger Seul - 25€</option>
+
+                        </select>
+
+                        <button class="btn-add">Ajouter</button>
+
+                    </div>
+
+
+
+                    <div class="item-card" data-name="O'Fish">
+
+                        <i class="fa-solid fa-fish"></i>
+
+                        <h3>O'FISH</h3>
+
+                        <select class="price-select">
+
+                            <option value="40">Menu complet - 40€</option>
+
+                            <option value="25">Burger Seul - 25€</option>
+
+                        </select>
+
+                        <button class="btn-add">Ajouter</button>
+
+                    </div>
+
+
+
+                    <div class="item-card" data-name="Biquette">
+
+                        <i class="fa-solid fa-cheese"></i>
+
+                        <h3>BIQUETTE</h3>
+
+                        <select class="price-select">
+
+                            <option value="40">Menu complet - 40€</option>
+
+                            <option value="25">Burger Seul - 25€</option>
+
+                        </select>
+
+                        <button class="btn-add">Ajouter</button>
+
+                    </div>
+
+
+
+                    <div class="item-card" data-name="Végan">
+
+                        <i class="fa-solid fa-leaf"></i>
+
+                        <h3>VÉGAN</h3>
+
+                        <select class="price-select">
+
+                            <option value="40">Menu complet - 40€</option>
+
+                            <option value="25">Burger Seul - 25€</option>
+
+                        </select>
+
+                        <button class="btn-add">Ajouter</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="menu-category">
+
+                <h2>🍟 ACCOMPAGNEMENTS</h2>
+
+                <div class="items-grid">
+
+                    <div class="item-card" data-name="Steak Frites" data-price="20">
+
+                        <i class="fa-solid fa-utensils"></i>
+
+                        <h3>STEAK FRITES</h3>
+
+                        <span class="price-tag">20€</span>
+
+                        <button class="btn-add">Ajouter</button>
+
+                    </div>
+
+                    <div class="item-card" data-name="Cornet Frites" data-price="12">
+
+                        <i class="fa-solid fa-box"></i>
+
+                        <h3>CORNET FRITES</h3>
+
+                        <span class="price-tag">12€</span>
+
+                        <button class="btn-add">Ajouter</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="menu-category">
+
+                <h2>☕ LES PETITS DÉJEUNERS</h2>
+
+                <div class="items-grid">
+
+                    <div class="item-card" data-name="Le Complet" data-price="16">
+
+                        <div class="badge-promo">FORMULE TOP</div>
+
+                        <i class="fa-solid fa-mug-hot"></i>
+
+                        <h3>LE COMPLET</h3>
+
+                        <ul class="details-list">
+
+                            <li><i class="fa-solid fa-circle-check"></i> 1 Café moulu</li>
+
+                            <li><i class="fa-solid fa-circle-check"></i> 1 Croissant / Pain Choc'</li>
+
+                            <li><i class="fa-solid fa-circle-check"></i> 1 Jus d'Orange</li>
+
+                        </ul>
+
+                        <span class="price-tag">16€</span>
+
+                        <button class="btn-add">Ajouter</button>
+
+                    </div>
+
+
+
+                    <div class="item-card" data-name="L'Express" data-price="8">
+
+                        <i class="fa-solid fa-mug-saucer"></i>
+
+                        <h3>L'EXPRESS</h3>
+
+                        <ul class="details-list">
+
+                            <li><i class="fa-solid fa-circle-check"></i> 1 Expresso Noir</li>
+
+                            <li><i class="fa-solid fa-circle-check"></i> 1 Croissant Frais</li>
+
+                        </ul>
+
+                        <span class="price-tag">8€</span>
+
+                        <button class="btn-add">Ajouter</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="cart-section">
+
+            <h2>VOTRE PANIER</h2>
+
+            <div id="cart-list">
+
+                <p id="empty-msg" style="text-align:center; opacity:0.5; margin: 20px 0;">Votre panier est vide</p>
+
+            </div>
+
+           
+
+            <div class="total-box">
+
+                <span>TOTAL</span>
+
+                <span id="total-price" style="color: var(--yellow);">0€</span>
+
+            </div>
+
+
+
+            <label class="input-label">Identité</label>
+
+            <input type="text" id="rp-name" class="input-order" placeholder="Nom Prénom RP">
+
+           
+
+            <label class="input-label">Contact</label>
+
+            <input type="text" id="rp-phone" class="input-order" placeholder="N° Téléphone">
+
+
+
+            <label class="input-label">Mode de récupération</label>
+
+            <select id="order-type" class="input-order">
+
+                <option value="Click & Collect">Click & Collect (Sur place)</option>
+
+                <option value="Livraison">Livraison à domicile</option>
+
+            </select>
+
+
+
+            <label class="input-label">temps de préparation ?</label>
+
+            <select id="order-time" class="input-order">
+
+                <option value="Dès que possible">Dès que possible</option>
+
+                <option value="5 min">Dans 5 minutes</option>
+
+                <option value="10 min">Dans 10 minutes</option>
+
+                <option value="15 min">Dans 15 minutes</option>
+
+                <option value="20 min">Dans 20 minutes</option>
+
+                <option value="30 min">Dans 30 minutes</option>
+
+            </select>
+
+           
+
+            <button class="btn-order" id="submitBtn" onclick="sendOrder()">Valider la commande</button>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        let cart = [];
+
+        let total = 0;
+
+
+
+        document.querySelectorAll('.btn-add').forEach(button => {
+
+            button.addEventListener('click', (e) => {
+
+                const card = e.target.closest('.item-card');
+
+                const name = card.getAttribute('data-name');
+
+                const select = card.querySelector('.price-select');
+
+               
+
+                let price = select ? parseInt(select.value) : parseInt(card.getAttribute('data-price'));
+
+                let finalName = select ? `${name} (${select.options[select.selectedIndex].text.split(' - ')[0]})` : name;
+
+               
+
+                cart.push({ name: finalName, price: price });
+
+                updateCartUI();
+
+            });
+
+        });
+
+
+
+        function removeFromCart(index) {
+
+            cart.splice(index, 1);
+
+            updateCartUI();
+
+        }
+
+
+
+        function updateCartUI() {
+
+            const list = document.getElementById('cart-list');
+
+            const totalDisplay = document.getElementById('total-price');
+
+            list.innerHTML = cart.length === 0 ? '<p style="text-align:center; opacity:0.5; margin: 20px 0;">Votre panier est vide</p>' : '';
+
+            total = 0;
+
+            cart.forEach((item, index) => {
+
+                total += item.price;
+
+                const div = document.createElement('div');
+
+                div.className = 'cart-item';
+
+                div.innerHTML = `<span>${item.name}</span><span>${item.price}€ <i class="fa-solid fa-trash remove-btn" onclick="removeFromCart(${index})"></i></span>`;
+
+                list.appendChild(div);
+
+            });
+
+            totalDisplay.innerText = total + "€";
+
+        }
+
+
+
+        function closeSuccess() { document.getElementById('success-overlay').style.display = 'none'; }
+
+
+
+        function sendOrder() {
+
+            const name = document.getElementById('rp-name').value;
+
+            const phone = document.getElementById('rp-phone').value;
+
+            const type = document.getElementById('order-type').value;
+
+            const time = document.getElementById('order-time').value;
+
+            const submitBtn = document.getElementById('submitBtn');
+
+
+
+            if (cart.length === 0 || name === "" || phone === "") {
+
+                alert("Erreur : Panier vide ou infos manquantes !");
+
+                return;
+
+            }
+
+
+
+            submitBtn.disabled = true;
+
+            submitBtn.innerHTML = "Envoi en cours...";
+
+
+
+            // --- CONFIGURATION WEBHOOK DISCORD ---
+
+            const webhookURL = "https://discord.com/api/webhooks/1495479858401378344/xBT1iB91ik_44XkoW1wge-Q14CQeqQ30BakHJkxlMJ4PxpHJQuo00Y5XArPK8_UPWsvn"; // <--- METS TON LIEN ICI
+
+
+
+            const cartDetails = cart.map(i => `- ${i.name} (${i.price}€)`).join('\n');
+
+
+
+            const payload = {
+
+                "embeds": [{
+
+                    "title": "🍔 NOUVELLE COMMANDE CLIENT",
+
+                    "color": 16104025,
+
+                    "fields": [
+
+                        { "name": "👤 Client", "value": name, "inline": true },
+
+                        { "name": "📱 Téléphone", "value": phone, "inline": true },
+
+                        { "name": "📍 Mode", "value": type, "inline": true },
+
+                        { "name": "🕒 Temps", "value": time, "inline": true },
+
+                        { "name": "🛒 Panier", "value": cartDetails },
+
+                        { "name": "💰 Total", "value": `**${total}€**` }
+
+                    ],
+
+                    "footer": { "text": "McSantos Order System" },
+
+                    "timestamp": new Date()
+
+                }]
+
+            };
+
+
+
+            fetch(webhookURL, {
+
+                method: 'POST',
+
+                headers: { 'Content-Type': 'application/json' },
+
+                body: JSON.stringify(payload)
+
+            })
+
+            .then(res => {
+
+                if(res.ok) {
+
+                    document.getElementById('success-overlay').style.display = 'flex';
+
+                    cart = [];
+
+                    updateCartUI();
+
+                    document.getElementById('rp-name').value = "";
+
+                    document.getElementById('rp-phone').value = "";
+
+                } else {
+
+                    alert("Erreur Webhook ! Vérifiez votre URL.");
+
+                }
+
+            })
+
+            .catch(() => alert("Erreur de connexion."))
+
+            .finally(() => {
+
+                submitBtn.disabled = false;
+
+                submitBtn.innerHTML = "Valider la commande";
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personnel | MC-LIFE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --orange: #F59E59;
+            --yellow: #FFD700;
+            --red: #C41E3A;
+            --dark-bg: #0f0f0f;
+            --green: #2ecc71;
+            --blue-manager: #3498db;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at center, #2c1f15 0%, #0f0f0f 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* HEADER NAV */
+        .header-nav { padding: 20px; display: flex; align-items: center; }
+        .btn-back {
+            text-decoration: none;
+            color: var(--yellow);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+        .btn-back:hover { transform: translateX(-5px); color: white; }
+
+        .title-section { text-align: center; margin-bottom: 40px; }
+        .title-section h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 4rem;
+            color: var(--yellow);
+            text-shadow: 4px 4px var(--red);
+            margin: 0;
+        }
+
+        /* TABLEAU STYLE */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .staff-table {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            border-radius: 15px;
+        }
+
+        .staff-table th {
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            color: var(--orange);
+            text-transform: uppercase;
+            padding: 15px;
+            text-align: left;
+            border-bottom: 2px solid var(--orange);
+        }
+
+        .staff-row {
+            background: rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+        .staff-row:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.01);
+        }
+
+        .staff-row td {
+            padding: 20px;
+            font-size: 1.1rem;
+        }
+
+        .staff-row td:first-child { border-radius: 15px 0 0 15px; }
+        .staff-row td:last-child { border-radius: 0 15px 15px 0; }
+
+        /* BADGES GRADES */
+        .badge {
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+        .bg-directeur { background: var(--red); color: white; border: 1px solid #ff4d4d; }
+        .bg-manager { background: var(--blue-manager); color: white; border: 1px solid #5dade2; }
+        .bg-equipier { background: var(--orange); color: black; border: 1px solid white; }
+
+        /* STATUS SERVICE */
+        .status-dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        .online { background-color: var(--green); box-shadow: 0 0 10px var(--green); }
+        .offline { background-color: #7f8c8d; }
+
+        .service-text { font-weight: bold; font-size: 0.9rem; }
+        .text-online { color: var(--green); }
+        .text-offline { color: #7f8c8d; }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-nav">
+        <a href="index.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> RETOUR AU HUB</a>
+    </div>
+
+    <div class="title-section">
+        <h1>L'ÉQUIPE MCSANTOS</h1>
+        <p style="opacity: 0.7;">Liste officielle des employés du Mc-Life</p>
+    </div>
+
+    <div class="container">
+        <table class="staff-table">
+            <thead>
+                <tr>
+                    <th>Employé</th>
+                    <th>Grade</th>
+                    <th>État de Service</th>
+                </tr>
+            </thead>
+            <tbody id="staff-body">
+                <tr class="staff-row">
+                    <td><strong>John Santos</strong></td>
+                    <td><span class="badge bg-directeur">Directeur</span></td>
+                    <td>
+                        <span class="status-dot online"></span>
+                        <span class="service-text text-online">En Service</span>
+                    </td>
+                </tr>
+
+                <tr class="staff-row">
+                    <td><strong>Sarah Miller</strong></td>
+                    <td><span class="badge bg-manager">Manager</span></td>
+                    <td>
+                        <span class="status-dot online"></span>
+                        <span class="service-text text-online">En Service</span>
+                    </td>
+                </tr>
+
+                <tr class="staff-row">
+                    <td><strong>Lucas Baker</strong></td>
+                    <td><span class="badge bg-equipier">Équipier</span></td>
+                    <td>
+                        <span class="status-dot offline"></span>
+                        <span class="service-text text-offline">Hors Service</span>
+                    </td>
+                </tr>
+
+                </tbody>
+        </table>
+    </div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyBeVFys5YEmJ1hw6aeMeMNy3e_zZMvg5vY",
+        authDomain: "mc-life-2ec9e.firebaseapp.com",
+        databaseURL: "https://mc-life-2ec9e-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "mc-life-2ec9e",
+        storageBucket: "mc-life-2ec9e.firebasestorage.app",
+        messagingSenderId: "406710800880",
+        appId: "1:406710800880:web:6c10680a134c583cdd8d35"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    db.ref('employes').on('value', (snapshot) => {
+        const container = document.getElementById('staff-body');
+        const data = snapshot.val();
+        container.innerHTML = "";
+
+        if(!data) {
+            container.innerHTML = "<tr><td colspan='3'>Aucun employé répertorié.</td></tr>";
+            return;
+        }
+
+        Object.keys(data).forEach(id => {
+            const emp = data[id];
+            const statusClass = emp.enService ? "online" : "offline";
+            const statusText = emp.enService ? "En Service" : "Hors Service";
+            const gradeClass = "bg-" + emp.grade.toLowerCase(); // bg-directeur, bg-manager, etc.
+
+            container.innerHTML += `
+                <tr class="staff-row">
+                    <td><strong>${emp.nom}</strong></td>
+                    <td><span class="badge ${gradeClass}">${emp.grade}</span></td>
+                    <td>
+                        <span class="status-dot ${statusClass}"></span>
+                        <span class="service-text text-${statusClass}">${statusText}</span>
+                    </td>
+                </tr>
+            `;
+        });
+    });
+</script>
+</body>
+</html>

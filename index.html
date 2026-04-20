@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MC-LIFE | Entreprise RP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --orange: #F59E59;
+            --yellow: #FFD700;
+            --red: #C41E3A;
+            --dark-bg: #0f0f0f;
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            /* Dégradé de fond sombre et élégant */
+            background: radial-gradient(circle at center, #2c1f15 0%, #0f0f0f 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* HEADER & LOGO */
+        header {
+            padding: 60px 20px 40px 20px;
+            text-align: center;
+        }
+
+        .logo-text {
+            font-family: 'Bangers', cursive;
+            font-size: 6rem;
+            color: var(--yellow);
+            text-shadow: 6px 6px var(--red);
+            letter-spacing: 6px;
+            margin: 0;
+            filter: drop-shadow(0 0 15px rgba(245, 158, 89, 0.3));
+        }
+
+        .sub-logo {
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: white;
+            opacity: 0.8;
+            margin-top: -10px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        /* GRILLE DE NAVIGATION */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            width: 90%;
+            max-width: 1200px;
+            padding: 40px 0;
+        }
+
+        .hub-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 40px 20px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .hub-card i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--orange), var(--yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: 0.4s;
+        }
+
+        .hub-card h2 {
+            font-family: 'Bangers', cursive;
+            font-size: 2.2rem;
+            margin: 0;
+            letter-spacing: 2px;
+            color: white;
+        }
+
+        .hub-card p {
+            font-size: 0.9rem;
+            opacity: 0.5;
+            margin-top: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* EFFETS AU SURVOL */
+        .hub-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--orange);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 20px rgba(245, 158, 89, 0.2);
+        }
+
+        .hub-card:hover h2 {
+            color: var(--yellow);
+        }
+
+        .hub-card:hover i {
+            transform: scale(1.2) rotate(-5deg);
+        }
+
+        /* Badge pour la section Gestion (Admin) */
+        .admin-card {
+            border: 1px dashed var(--red);
+        }
+        
+        .admin-card:hover {
+            border-color: var(--red);
+            box-shadow: 0 20px 50px rgba(196, 30, 58, 0.2);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .logo-text { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="logo-text">MC-LIFE</h1>
+    </header>
+
+    <div class="grid-container">
+        <a href="commander.html" class="hub-card">
+            <i class="fa-solid fa-utensils"></i>
+            <h2>COMMANDER</h2>
+            <p>Accéder à la carte</p>
+        </a>
+
+        <a href="recrutement.html" class="hub-card">
+            <i class="fa-solid fa-file-pen"></i>
+            <h2>RECRUTEMENT</h2>
+            <p>Postuler maintenant</p>
+        </a>
+
+        <a href="personnel.html" class="hub-card">
+            <i class="fa-solid fa-users-viewfinder"></i>
+            <h2>PERSONNEL</h2>
+            <p>Liste des effectifs</p>
+        </a>
+
+        <a href="pro.html" class="hub-card">
+            <i class="fa-solid fa-box-open"></i>
+            <h2>COMMANDE PRO</h2>
+            <p>Espace Partenaires</p>
+        </a>
+
+        <a href="gestion.html" class="hub-card admin-card">
+            <i class="fa-solid fa-shield-halved" style="background: linear-gradient(45deg, #ff4d4d, #c41e3a); -webkit-background-clip: text;"></i>
+            <h2>GESTION</h2>
+            <p>Accès Direction</p>
+        </a>
+    </div>
+
+</body>
+</html>
